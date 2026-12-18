@@ -1,8 +1,20 @@
 # EVER Integration Layer
 
-Prototype of the integration layer from the INTE 301 midterm case study. It sits between the legacy branch POS (Point of Sale) at three EVER Supermarket branches (Sucat, Zapote, 4th Estate) and SAP Business One.
+A working prototype of a retail integration layer. It takes sales, stock movements and price changes from three branch POS (Point of Sale) systems and posts them to an ERP (Enterprise Resource Planning) system. Duplicates are posted once, outages are retried, and each day ends with a reconciliation check.
 
-The production design in the document uses MuleSoft Anypoint. This prototype runs the same flows in plain Node.js so the behavior can be demonstrated and tested without a MuleSoft licence. It has no dependencies and needs Node 20 or newer.
+Built for a Systems Integration (INTE 301) case study on EVER Supermarket's Sucat, Zapote and 4th Estate branches and SAP Business One.
+
+## What it does
+
+- API (Application Programming Interface) gateway with OAuth 2.0 client credentials per branch, a rate limit and input checks
+- Queue with exponential backoff (5 seconds up to 30 minutes), a circuit breaker and a dead-letter queue
+- Weighed-item barcode parsing and a 12:00 AM business-day cutoff
+- Dashboard that runs each test case by hand
+- 16 end-to-end checks covering 7 case-study test cases (`npm test`)
+
+## Stack
+
+Node.js 20, no outside packages. The ERP side is a mock of the SAP Business One Service Layer. The production design in the case study uses MuleSoft Anypoint, and this prototype runs the same flows so they can be tested without a MuleSoft licence.
 
 ## Run it
 
